@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17132c">
+<title>CLIC IVOIRE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3fa;color:#211b36;font-family:Arial,sans-serif}
+header{background:#17132c;color:white;padding:24px 18px;border-radius:0 0 25px 25px}
+.logo{font-size:27px;font-weight:bold;color:#ffbd39}
+header p{color:#ddd}
+main{max-width:600px;margin:auto;padding:16px}
+.welcome{background:#292442;color:white;padding:22px;border-radius:18px;margin-bottom:22px}
+h2{font-size:19px}
+button{background:#ffbd39;color:#211b36;border:0;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:17px 10px;text-align:center;border-radius:15px;box-shadow:0 3px 12px #0001}
+.emoji{font-size:32px}
+.quiz{background:white;padding:18px;border-radius:16px;margin-top:12px}
+.option{display:block;width:100%;margin:9px 0;background:#eeeaf6;text-align:left}
+#result{font-weight:bold}
+.quote{background:#fff0ce;padding:20px;border-radius:15px}
+section{margin-bottom:25px;scroll-margin-top:15px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:13px 2px;box-shadow:0 -3px 12px #0001}
+nav a{text-decoration:none;color:#403653;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🟡 CLIC IVOIRE</div>
+<p>🌍 Un clic, une découverte !</p>
+</header>
+<main>
+<div class="welcome">
+<h2>Bienvenue sur CLIC IVOIRE !</h2>
+<p>Découvre, joue et apprends chaque jour.</p>
+<button onclick="go('quiz')">Jouer maintenant</button>
+</div>
+
+<section id="activites">
+<h2>✨ Nos activités</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🧠</div><b>Quiz</b><p>Teste tes connaissances</p></div>
+<div class="card"><div class="emoji">🎯</div><b>Défis</b><p>Relève les challenges</p></div>
+<div class="card"><div class="emoji">💡</div><b>Conseils</b><p>Apprends chaque jour</p></div>
+<div class="card"><div class="emoji">🌍</div><b>Découvertes</b><p>Explore le monde</p></div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>🧠 Quiz du jour</h2>
+<div class="quiz">
+<p id="question"></p>
+<div id="options"></div>
+<p id="result"></p>
+<button onclick="nextQuestion()">Question suivante</button>
+</div>
+</section>
+
+<section id="defis">
+<h2>🎯 Défi du jour</h2>
+<div class="card">
+<div class="emoji">🌟</div>
+<p>Apprends une nouvelle chose aujourd'hui et partage-la avec un ami !</p>
+</div>
+</section>
+
+<section id="citation">
+<h2>💬 Citation du jour</h2>
+<div class="quote">« Le succès commence par la volonté d'essayer. »</div>
+</section>
+
+<section>
+<h2>📢 Espace partenaires</h2>
+<div class="card">
+<p>Vous souhaitez faire connaître votre entreprise ?</p>
+<p>Votre publicité pourrait apparaître ici.</p>
+<a href="mailto:contact@clicivoire.com">Nous contacter</a>
+</div>
+</section>
+</main>
+
+<nav>
+<a href="#activites">🏠<br>Accueil</a>
+<a href="#quiz">🧠<br>Quiz</a>
+<a href="#defis">🎯<br>Défis</a>
+<a href="#citation">💡<br>Conseils</a>
+</nav>
+<footer>© 2026 CLIC IVOIRE</footer>
+
+<script>
+const questions=[
+{q:"Quelle est la capitale de la Côte d'Ivoire ?",o:["Bouaké","Yamoussoukro","Abidjan"],a:1},
+{q:"Combien de jours compte une semaine ?",o:["5","7","10"],a:1},
+{q:"Quelle planète est surnommée la planète rouge ?",o:["Mars","Jupiter","Vénus"],a:0},
+{q:"Quel est le plus grand océan ?",o:["Atlantique","Indien","Pacifique"],a:2},
+{q:"Combien font 8 × 7 ?",o:["54","56","64"],a:1}
+];
+let current=0,answered=false;
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function showQuestion(){
+let q=questions[current];
+document.getElementById("question").textContent=q.q;
+document.getElementById("result").textContent="";
+answered=false;
+document.getElementById("options").innerHTML="";
+q.o.forEach((option,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=option;
+b.onclick=()=>check(i);
+document.getElementById("options").appendChild(b);
+});
+}
+function check(i){
+if(answered)return;
+answered=true;
+document.getElementById("result").textContent=
+i===questions[current].a?"🎉 Bravo ! Bonne réponse !":"😊 Mauvaise réponse. Continue à apprendre !";
+}
+function nextQuestion(){
+current=(current+1)%questions.length;
+showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
