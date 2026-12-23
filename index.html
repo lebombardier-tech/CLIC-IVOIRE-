@@ -1,132 +1,247 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17132c">
+<meta name="description" content="CLIC IVOIRE : quiz, défis et découvertes en Côte d'Ivoire.">
 <title>CLIC IVOIRE</title>
 <style>
+:root{--ink:#211b36;--navy:#17132c;--gold:#ffbd39;--purple:#6b55c8;--bg:#f5f3fa;--muted:#746e83;--white:#fff;--line:#e9e5f0;--green:#16834a}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f3fa;color:#211b36;font-family:Arial,sans-serif}
-header{background:#17132c;color:white;padding:24px 18px;border-radius:0 0 25px 25px}
-.logo{font-size:27px;font-weight:bold;color:#ffbd39}
-header p{color:#ddd}
-main{max-width:600px;margin:auto;padding:16px}
-.welcome{background:#292442;color:white;padding:22px;border-radius:18px;margin-bottom:22px}
-h2{font-size:19px}
-button{background:#ffbd39;color:#211b36;border:0;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;padding:17px 10px;text-align:center;border-radius:15px;box-shadow:0 3px 12px #0001}
-.emoji{font-size:32px}
-.quiz{background:white;padding:18px;border-radius:16px;margin-top:12px}
-.option{display:block;width:100%;margin:9px 0;background:#eeeaf6;text-align:left}
-#result{font-weight:bold}
-.quote{background:#fff0ce;padding:20px;border-radius:15px}
-section{margin-bottom:25px;scroll-margin-top:15px}
-footer{text-align:center;padding:25px;color:#777;font-size:12px}
-nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:13px 2px;box-shadow:0 -3px 12px #0001}
-nav a{text-decoration:none;color:#403653;font-size:12px;text-align:center}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;padding-bottom:76px}
+header{background:linear-gradient(135deg,#17132c,#34285f);color:white;padding:22px 18px 28px;border-radius:0 0 25px 25px}
+.top{max-width:760px;margin:auto}
+.logo{font-size:27px;font-weight:800;color:var(--gold)}
+header p{color:#e3dfef;margin:8px 0 0}
+main{max-width:760px;margin:auto;padding:16px}
+section{margin:0 0 25px;scroll-margin-top:14px}
+h2{font-size:19px;margin:0 0 12px}
+.welcome{background:linear-gradient(135deg,#292442,#51418a);color:white;padding:22px;border-radius:18px;margin-bottom:22px}
+.welcome h2{font-size:22px}
+.welcome p{color:#eee}
+button,.btn{background:var(--gold);color:var(--ink);border:0;padding:12px 15px;border-radius:10px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#eeeaf6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card,.panel{background:white;padding:16px;border-radius:15px;box-shadow:0 3px 12px #0000000b}
+.card{text-align:center}
+.emoji{font-size:30px;margin-bottom:6px}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.stat{background:#ffffff18;border:1px solid #ffffff25;border-radius:12px;padding:10px;text-align:center}
+.stat strong{display:block;font-size:21px;color:var(--gold)}
+.quiz{background:white;padding:18px;border-radius:16px}
+.option{display:block;width:100%;margin:9px 0;background:#eeeaf6;text-align:left;color:var(--ink)}
+.option.correct{background:#d9f4e4}
+.option.wrong{background:#ffe0df}
+#result{font-weight:bold;min-height:22px}
+.quote{background:#fff0ce;padding:20px;border-radius:15px;line-height:1.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:6px 0 10px;background:white;color:var(--ink)}
+textarea{min-height:75px;resize:vertical}
+.list{padding-left:20px;line-height:1.8}
+.news-item{border-bottom:1px solid var(--line);padding:10px 0}
+.news-item:last-child{border:0}
+.pill{display:inline-block;background:#eeeaf6;border-radius:20px;padding:4px 9px;font-size:11px;color:#51418a}
+.notice{background:#fff7df;border:1px solid #f3dfa2;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #0001;z-index:5}
+nav a{text-decoration:none;color:#403653;font-size:11px;text-align:center;min-width:50px}
+nav a span{font-size:20px;display:block;margin-bottom:3px}
+footer{text-align:center;padding:20px;color:#777;font-size:12px}
+.hidden{display:none}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header>
+<header><div class="top">
 <div class="logo">🟡 CLIC IVOIRE</div>
 <p>🌍 Un clic, une découverte !</p>
-</header>
+<div class="stats">
+ <div class="stat"><strong id="points">0</strong><span class="small" style="color:#eee">Points</span></div>
+ <div class="stat"><strong id="answered">0</strong><span class="small" style="color:#eee">Réponses</span></div>
+ <div class="stat"><strong id="rank">Débutant</strong><span class="small" style="color:#eee">Niveau</span></div>
+</div>
+</div></header>
 <main>
 <div class="welcome">
 <h2>Bienvenue sur CLIC IVOIRE !</h2>
-<p>Découvre, joue et apprends chaque jour.</p>
+<p>Découvre, joue et apprends chaque jour. Chaque bonne réponse te rapporte des points.</p>
 <button onclick="go('quiz')">Jouer maintenant</button>
 </div>
 
 <section id="activites">
 <h2>✨ Nos activités</h2>
 <div class="grid">
-<div class="card"><div class="emoji">🧠</div><b>Quiz</b><p>Teste tes connaissances</p></div>
-<div class="card"><div class="emoji">🎯</div><b>Défis</b><p>Relève les challenges</p></div>
-<div class="card"><div class="emoji">💡</div><b>Conseils</b><p>Apprends chaque jour</p></div>
-<div class="card"><div class="emoji">🌍</div><b>Découvertes</b><p>Explore le monde</p></div>
+<div class="card"><div class="emoji">🧠</div><b>Quiz</b><p class="small">Teste tes connaissances</p><button onclick="go('quiz')">Jouer</button></div>
+<div class="card"><div class="emoji">🎯</div><b>Défis</b><p class="small">Relève les challenges</p><button onclick="go('defis')">Voir</button></div>
+<div class="card"><div class="emoji">📰</div><b>Actualités</b><p class="small">Les infos à découvrir</p><button onclick="go('actualites')">Lire</button></div>
+<div class="card"><div class="emoji">🏆</div><b>Classement</b><p class="small">Ton meilleur score</p><button onclick="go('classement')">Voir</button></div>
 </div>
 </section>
 
 <section id="quiz">
 <h2>🧠 Quiz du jour</h2>
 <div class="quiz">
-<p id="question"></p>
-<div id="options"></div>
-<p id="result"></p>
-<button onclick="nextQuestion()">Question suivante</button>
+<p id="question"></p><div id="options"></div>
+<p id="result" aria-live="polite"></p>
+<div class="row"><button id="nextBtn" onclick="nextQuestion()">Question suivante</button><span class="small">+10 points par bonne réponse</span></div>
 </div>
 </section>
 
 <section id="defis">
 <h2>🎯 Défi du jour</h2>
-<div class="card">
+<div class="panel">
 <div class="emoji">🌟</div>
-<p>Apprends une nouvelle chose aujourd'hui et partage-la avec un ami !</p>
+<b>Le défi découverte</b>
+<p>Apprends une nouvelle chose sur la Côte d'Ivoire et note-la dans ton carnet.</p>
+<button onclick="completeChallenge()" id="challengeBtn">Valider le défi (+5 points)</button>
+<p id="challengeMsg" class="small" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="actualites">
+<h2>📰 Actualités et découvertes</h2>
+<div class="panel">
+<p class="small">Espace éditorial CLIC IVOIRE. Les publications doivent être ajoutées et vérifiées par l'administrateur.</p>
+<div class="news-item"><span class="pill">Découverte</span><br><b>La Côte d'Ivoire, un pays de diversité</b><p class="small">Retrouve ici des articles sur la culture, les régions, l'histoire et les initiatives ivoiriennes.</p></div>
+<div class="news-item"><span class="pill">Culture</span><br><b>Nos traditions à l'honneur</b><p class="small">Un espace pour faire découvrir les patrimoines et savoir-faire du pays.</p></div>
+</div>
+</section>
+
+<section id="classement">
+<h2>🏆 Mon classement</h2>
+<div class="panel">
+<p>Ton meilleur score sur cet appareil :</p>
+<p style="font-size:28px;font-weight:bold;color:#6b55c8"><span id="leaderPoints">0</span> points</p>
+<p class="small">Ce classement est personnel et enregistré sur cet appareil. Un classement public entre tous les membres nécessitera un serveur et des comptes utilisateurs.</p>
+</div>
+</section>
+
+<section id="parrainage">
+<h2>🤝 Parrainage</h2>
+<div class="panel">
+<p>Invite tes amis à découvrir CLIC IVOIRE.</p>
+<button onclick="shareSite()">Partager CLIC IVOIRE</button>
+<p class="small" id="shareMsg" aria-live="polite"></p>
+<p class="notice">Le partage ne crée pas encore de bonus de parrainage vérifié. Pour attribuer automatiquement des points aux invitations, il faudra un système de comptes et un serveur.</p>
+</div>
+</section>
+
+<section id="messagerie">
+<h2>💬 Messagerie</h2>
+<div class="panel">
+<p class="small">Prépare un message à envoyer à l'équipe CLIC IVOIRE.</p>
+<label for="message">Ton message</label>
+<textarea id="message" placeholder="Écris ton message ici..."></textarea>
+<button onclick="sendMessage()">Préparer le message</button>
+<p id="messageMsg" class="small" aria-live="polite"></p>
+<p class="notice">Cette version ne contient pas encore de messagerie privée entre membres. N'écris pas de données personnelles ou sensibles ici.</p>
+</div>
+</section>
+
+<section id="paiement">
+<h2>💳 Soutenir CLIC IVOIRE avec Wave</h2>
+<div class="panel">
+<p>Un espace sera disponible pour les contributions et services payants.</p>
+<p class="notice"><b>Paiement non activé.</b> N'effectue aucun transfert sur la base de cette page. Le paiement automatique Wave nécessite une intégration officielle côté serveur, avec vérification sécurisée des transactions. Ne place jamais ton code secret Wave, mot de passe ou clé API dans ce fichier public.</p>
+</div>
+</section>
+
+<section id="publicites">
+<h2>📢 Espace partenaires</h2>
+<div class="panel">
+<p>Vous souhaitez faire connaître votre entreprise ?</p>
+<p class="small">Votre publicité pourrait apparaître ici après accord avec l'équipe CLIC IVOIRE.</p>
+<a href="mailto:contact@clicivoire.com">Nous contacter</a>
+<p class="notice">Les annonces ne sont pas encore connectées à une régie publicitaire. Vérifie et remplace l'adresse e-mail avant publication si nécessaire.</p>
 </div>
 </section>
 
 <section id="citation">
-<h2>💬 Citation du jour</h2>
+<h2>💡 Citation du jour</h2>
 <div class="quote">« Le succès commence par la volonté d'essayer. »</div>
 </section>
-
-<section>
-<h2>📢 Espace partenaires</h2>
-<div class="card">
-<p>Vous souhaitez faire connaître votre entreprise ?</p>
-<p>Votre publicité pourrait apparaître ici.</p>
-<a href="mailto:contact@clicivoire.com">Nous contacter</a>
-</div>
-</section>
 </main>
-
 <nav>
-<a href="#activites">🏠<br>Accueil</a>
-<a href="#quiz">🧠<br>Quiz</a>
-<a href="#defis">🎯<br>Défis</a>
-<a href="#citation">💡<br>Conseils</a>
+<a href="#activites"><span>🏠</span>Accueil</a>
+<a href="#quiz"><span>🧠</span>Quiz</a>
+<a href="#actualites"><span>📰</span>Actus</a>
+<a href="#classement"><span>🏆</span>Points</a>
+<a href="#parrainage"><span>🤝</span>Inviter</a>
 </nav>
-<footer>© 2026 CLIC IVOIRE</footer>
+<footer>© 2026 CLIC IVOIRE · Un clic, une découverte !</footer>
 
 <script>
 const questions=[
-{q:"Quelle est la capitale de la Côte d'Ivoire ?",o:["Bouaké","Yamoussoukro","Abidjan"],a:1},
+{q:"Quelle est la capitale politique de la Côte d'Ivoire ?",o:["Bouaké","Yamoussoukro","Abidjan"],a:1},
 {q:"Combien de jours compte une semaine ?",o:["5","7","10"],a:1},
 {q:"Quelle planète est surnommée la planète rouge ?",o:["Mars","Jupiter","Vénus"],a:0},
 {q:"Quel est le plus grand océan ?",o:["Atlantique","Indien","Pacifique"],a:2},
-{q:"Combien font 8 × 7 ?",o:["54","56","64"],a:1}
+{q:"Combien font 8 × 7 ?",o:["54","56","64"],a:1},
+{q:"Quelle est la monnaie utilisée en Côte d'Ivoire ?",o:["Cedi","Naira","Franc CFA"],a:2},
+{q:"Quelle couleur figure au milieu du drapeau ivoirien ?",o:["Blanc","Vert","Orange"],a:0}
 ];
 let current=0,answered=false;
+let score=Number(localStorage.getItem("ci_points")||0);
+let total=Number(localStorage.getItem("ci_answered")||0);
+let challengeDone=localStorage.getItem("ci_challenge")==="yes";
 function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function updateStats(){
+ document.getElementById("points").textContent=score;
+ document.getElementById("leaderPoints").textContent=score;
+ document.getElementById("answered").textContent=total;
+ document.getElementById("rank").textContent=score>=100?"Expert":score>=40?"Confirmé":"Débutant";
+ localStorage.setItem("ci_points",score);
+ localStorage.setItem("ci_answered",total);
+}
 function showQuestion(){
-let q=questions[current];
-document.getElementById("question").textContent=q.q;
-document.getElementById("result").textContent="";
-answered=false;
-document.getElementById("options").innerHTML="";
-q.o.forEach((option,i)=>{
-let b=document.createElement("button");
-b.className="option";
-b.textContent=option;
-b.onclick=()=>check(i);
-document.getElementById("options").appendChild(b);
-});
+ const q=questions[current];
+ document.getElementById("question").textContent=(current+1)+". "+q.q;
+ document.getElementById("result").textContent="";
+ document.getElementById("options").innerHTML="";
+ answered=false;
+ q.o.forEach((option,i)=>{
+  const b=document.createElement("button");
+  b.className="option";b.textContent=option;
+  b.onclick=()=>check(i,b);
+  document.getElementById("options").appendChild(b);
+ });
 }
-function check(i){
-if(answered)return;
-answered=true;
-document.getElementById("result").textContent=
-i===questions[current].a?"🎉 Bravo ! Bonne réponse !":"😊 Mauvaise réponse. Continue à apprendre !";
+function check(i,chosen){
+ if(answered)return;
+ answered=true;total++;
+ const correct=questions[current].a;
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,index)=>{b.disabled=true;if(index===correct)b.classList.add("correct")});
+ if(i===correct){score+=10;document.getElementById("result").textContent="🎉 Bravo ! +10 points.";chosen.classList.add("correct")}
+ else{document.getElementById("result").textContent="😊 Pas tout à fait. La bonne réponse est : "+questions[current].o[correct];chosen.classList.add("wrong")}
+ updateStats();
 }
-function nextQuestion(){
-current=(current+1)%questions.length;
-showQuestion();
+function nextQuestion(){current=(current+1)%questions.length;showQuestion()}
+function completeChallenge(){
+ if(challengeDone){document.getElementById("challengeMsg").textContent="Défi déjà validé sur cet appareil.";return}
+ challengeDone=true;score+=5;localStorage.setItem("ci_challenge","yes");
+ document.getElementById("challengeBtn").disabled=true;
+ document.getElementById("challengeMsg").textContent="Bravo ! 5 points ajoutés.";
+ updateStats();
 }
-showQuestion();
+function shareSite(){
+ const data={title:"CLIC IVOIRE",text:"Découvre CLIC IVOIRE : quiz, défis et découvertes !",url:location.href};
+ if(navigator.share){navigator.share(data).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>document.getElementById("shareMsg").textContent="Lien copié ! Partage-le avec tes amis.").catch(()=>document.getElementById("shareMsg").textContent="Copie le lien du site depuis ton navigateur.")}
+ else{document.getElementById("shareMsg").textContent="Copie le lien du site depuis ton navigateur."}
+}
+function sendMessage(){
+ const value=document.getElementById("message").value.trim();
+ if(!value){document.getElementById("messageMsg").textContent="Écris d'abord ton message.";return}
+ const subject=encodeURIComponent("Message depuis CLIC IVOIRE");
+ const body=encodeURIComponent(value);
+ location.href="mailto:contact@clicivoire.com?subject="+subject+"&body="+body;
+}
+if(challengeDone){document.getElementById("challengeBtn").disabled=true;document.getElementById("challengeMsg").textContent="Défi déjà validé sur cet appareil."}
+updateStats();showQuestion();
 </script>
 </body>
 </html>
